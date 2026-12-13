@@ -8,4 +8,4 @@ It suffices to prove the Fourier entropy–influence conjecture for odd signs in
 
 Paper: [FEI_triple_transitivity.pdf](FEI_triple_transitivity.pdf)
 
-DOI: [10.5281/zenodo.25156190](https://doi.org/10.5281/zenodo.25156190)
+DOI: [10.5281/zenodo.25156189](https://doi.org/10.5281/zenodo.25156189)
