@@ -1,0 +1,1014 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+
+
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks
+
+\newcommand{\wh}{\widehat}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Inf}{\operatorname{Inf}}
+\title[Triple transitivity and Fourier entropy]{A reduction of the Fourier entropy--influence conjecture\\to triply transitive signs of logarithmic influence}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}
+\date{December 13, 2026}
+\begin{document}
+\begin{abstract}
+It suffices to prove the Fourier entropy--influence conjecture
+for odd signs invariant under the action of the projective linear
+group on $N=2^k+1$ coordinates, with total influence at most
+$5\ln N$. The signs can be required to admit no reduction of any
+proper block of two or more coordinates to a single bit.
+The construction orders the signed projective images of an input,
+then evaluates disjoint copies of a given Boolean sign in the
+selected image. Averaging the selection indicators over the
+coordinates used by these copies allows an entropy bound at
+logarithmic influence. We also give a version preserving the
+supremal ratio with a slowly growing multiplier on $\ln N$ and
+vanishing detection of pivotal coordinates under every adaptive
+input order. Finally we recover the exact supremum from four
+signs differing from an influence minimizer on at most $N^{-2}$
+of the inputs. This last formulation compares small changes in
+entropy and influence. We also give a fixed example with an entropy
+bound stable under arbitrary changes on $O((\ln N)/N)$ of the inputs.
+At every asymptotically larger radius this stability problem, even
+with symmetry and a small influence change, is equivalent to the
+full conjecture. The required uniform estimate remains open.
+\end{abstract}
+\maketitle
+
+\section{The reduction}
+For a sign $f:\{-1,1\}^d\to\{-1,1\}$ on uniform inputs, put
+\[
+ a_S=\E f(x)\prod_{i\in S}x_i,\qquad
+ H(f)=\sum_{S:a_S\ne0}a_S^2\ln(1/a_S^2),\qquad
+ I(f)=\sum_S |S|a_S^2.
+\]
+We use nats, writing $\log_2$ explicitly when needed.
+The $i$th influence $I_i(f)=\sum_{S\ni i}a_S^2$ equals the
+probability that flipping input $i$ changes $f$. We call this
+event pivotality at $i$ and write $x^i$ for the result of the flip.
+The Friedgut--Kalai conjecture \cite{FK,OD} asks whether
+\[
+ C_*=\sup_{f:I(f)>0}\frac{H(f)}{I(f)}
+\]
+is finite, with all dimensions allowed. We show that only a
+restricted range of dimensions, groups and influences is needed.
+
+Shalev \cite{Shalev} gives an equivalent problem in the regime of
+very small influence by passing to highly biased functions. Here
+the constructed signs are balanced. O'Donnell, Wright and Zhou
+\cite{OWZ} prove FEI for symmetric functions and for functions invariant
+under products of a fixed number of full symmetric groups acting
+on blocks. Our
+groups can move any ordered triple to any other, but at larger
+degrees their orbits can be much smaller than the corresponding
+levels. The distinction is essential for the construction.
+For a different setting where additional structure gives a direct
+bound, see Shmalo \cite{Shmalo} on planar percolation crossings.
+The conjecture holds for every linear threshold function \cite{S1} and, with a smaller constant, for every regular Boolean function \cite{S2}; Boolean combinations of affine thresholds, ordered branching programs and polynomial thresholds are treated in \cite{F01}, and symmetric functions in \cite{OWZ,SYM}. Chakraborty, Karmalkar, Kundu, Lokam and Saurabh \cite{CKKLS} prove the conjecture for random linear threshold functions with uniform or Gaussian weights. Equivalent forms of the conjecture are given in \cite{FOUR}, and the coordinate-by-coordinate formulations in \cite{ONE,GOOD}.
+Kelman, Kindler, Lifshitz, Minzer and Safra \cite{KKLMS} go beyond the logarithmic barrier of the Kahn--Kalai--Linial theorem for functions symmetric under large subgroups, the case studied by Bourgain and Kalai, and relate this to the conjecture.
+
+Let $q=2^k$, $N=q+1$ and identify the positions with
+$\mathbb P^1(\mathbb F_q)=\mathbb F_q\cup\{\infty\}$.
+Let $G=\PGL_2(\mathbb F_q)$ act by fractional linear transformations.
+The group is sharply triply transitive. Indeed each ordered triple
+of distinct points can be sent to $(\infty,0,1)$ by a unique such
+transformation, as follows by taking a ratio with the specified
+pole and zero and normalizing at the third point. In particular
+$|G|=N(N-1)(N-2)$ and any nonidentity fixes at most two points.
+It also contains an $N$-cycle. View $\mathbb F_{q^2}$ as a
+two-dimensional vector space over $\mathbb F_q$. Multiplication
+by a generator of the multiplicative group cycles the one-dimensional
+subspaces since the quotient by $\mathbb F_q^\times$ has order $N$.
+
+Call a sign \emph{odd} if $F(-x)=-F(x)$, which implies exact balance.
+Say it admits a binary reduction on $B$ if
+$F(x)=\Phi(u(x_B),x_{B^c})$ for a binary function $u$.
+\begin{theorem}\label{thm:main}
+Fix any nonconstant sign $f$ and constant $\alpha>0$. In every
+sufficiently large dimension $N=2^k+1$ there is an odd $G$-invariant
+sign $F_N$, with no binary reduction on any $2\le |B|\le N-1$, satisfying
+\begin{align}
+ \liminf_{k\to\infty}\frac{H(F_N)}{\ln N}
+    &\ge \alpha\,\frac{H(f)}{I(f)},\label{eq:H}\\
+ \limsup_{k\to\infty}\frac{I(F_N)}{\ln N}
+    &\le\alpha+\frac{3}{\ln 2}.\label{eq:I}
+\end{align}
+All individual influences are equal.
+\end{theorem}
+\begin{corollary}\label{c:reduce}
+If FEI holds with constant $B$ on the class in Theorem~\ref{thm:main}
+with $I(F_N)\le 5\ln N$, then $C_*\le 10B$.
+More generally $5$ may be replaced by any $K>3/\ln2$,
+with $C_*\le KB/(K-3/\ln2)$.
+\end{corollary}
+\begin{proof}
+For the first statement choose $\alpha=1/2$, since
+$1/2+3/\ln2<5$. In general choose $\alpha<K-3/\ln2$,
+apply the assumed inequality, take the limit and then let $\alpha$
+increase to $K-3/\ln2$. We may assume $B\ge0$.
+\end{proof}
+The logarithmic order is natural here. The Kahn--Kalai--Linial
+theorem \cite{KKL} implies that a balanced transitive sign has
+influence at least an absolute positive multiple of $\ln N$.
+The reduction does not establish the desired entropy bound
+even at this order.
+
+\section{Choosing an ordering}
+Fix $f,d,\alpha$ and put
+\[
+ m=\lfloor\alpha\ln N/I(f)\rfloor,\quad
+ M=2|G|,\quad L=\lceil16\log_2 N\rceil,\quad
+ r=\left\lfloor\log_2\frac{M}{\ln N}\right\rfloor .
+\]
+Thus $\lambda=M2^{-r}\in[\ln N,2\ln N)$.
+We reserve a prefix $P$ of $L$ ordered positions and later use an
+ordered list $D$ of $md$ positions outside $P$. The rest of the
+ordering is completed arbitrarily before choosing $D$, so that
+the full ordering used to compare strings is independent of $D$.
+The evaluation list $D$ need not be a consecutive part of this order.
+
+For $a=(\sigma,g)\in\{\pm1\}\times G$, denote its string by
+$x^a=(\sigma x_{g u})_u$ in the fixed order.
+Take the lexicographically largest string, with $+1$ larger than
+$-1$. Resolve identical strings by a fixed ordering of the labels.
+Denote the selected label by $J(x)$. The sign of this label is
+unique even in a tie, since $N$ is odd and opposite orientations
+have different numbers of positive entries. Write $R_a$ for the
+indicator that the first $r$ entries of $x^a$ are positive,
+$Z=\sum_a R_a$, and $W_a=\mathbf1_{\{J=a,\ Z>0\}}$.
+If $Z>0$, the winner has $R_a=1$.
+
+Partition $D$ in its listed order into $m$ blocks of length $d$.
+Write $B_a$ for the product of $f$ on these blocks of $x^a$.
+Define the output $F$ to be the selected orientation times $B_{J(x)}$
+if $Z>0$, and the selected orientation alone otherwise.
+Since the winning string is unique, the output is independent
+of tie breaking. Permuting the inputs by $G$ preserves the signed
+list of candidates up to relabeling. Global negation preserves the
+winning string and reverses the orientation. This proves invariance
+and oddness.
+
+\subsection{Intersections and ties}
+We require $U=P\cup D$ to satisfy
+\begin{equation}\label{eq:overlap}
+ |U\cap gU|\le20\quad\text{for all }g\ne1 .
+\end{equation}
+For uniform $U$ of size $O_{f,\alpha}(\ln N)$ this holds with
+probability tending to one. Indeed a violation gives at least
+$19$ directed nonloop edges $u\mapsto gu$ internal to $U$.
+A greedy choice gives six vertex-disjoint edges since one choice
+deletes at most three. The union bound over permutations and
+ordered choices of six starting points is at most
+$N^3 N^6(|U|/N)^{12}=o(1)$. First take the prefix uniformly,
+then the evaluation list uniformly outside it. By averaging we
+may fix a prefix for which a random list satisfies
+\eqref{eq:overlap} with probability $1-o(1)$. In particular
+the prefix alone satisfies the same bound.
+
+For distinct underlying permutations, the two prefix supports
+have at most $20$ common positions, and conditioning on one of
+the prefixes leaves all other positions independent fair bits.
+This gives probability at most $2^{20-L}$ for a tie through $L$.
+Opposite orientations of the same permutation cannot tie.
+With $\mathcal E$ the event of any such tie, we have
+$N\Pr(\mathcal E)=o(1)$. Also
+\begin{equation}\label{eq:Z}
+ \E Z=\lambda,\qquad
+ \Var Z\le\lambda+O(\lambda^2 L^2/N),\qquad
+ \Pr(Z\le1)=o(1).
+\end{equation}
+Indeed for a fixed prefix, a uniformly translated prefix meets
+it with probability at most $L^2/N$ by transitivity.
+Disjoint prefixes have independent first-$r$ events, and joint
+probabilities on overlapping prefixes are at most $2^{20-2r}$
+for distinct underlying permutations, or zero for opposite signs
+on the same permutation. Apply Chebyshev's inequality.
+More generally for each fixed integer $b\ge1$,
+$\E Z^b=O_b((1+\lambda)^b)$ by expanding into factorial moments.
+A tuple of $j\le b$ distinct compatible labels constrains at least
+$jr-20\binom j2$ independent bits.
+
+
+\section{How often does the selection change?}
+Let $J_*(x)$ record the winning label and whether $Z>0$.
+Define its total switching probability by
+\[
+ \Delta=\sum_i\Pr(J_*(x)\ne J_*(x^i)).
+\]
+If neither endpoint belongs to $\mathcal E$, a switch requires
+that the flipped position occur in at least one of the two winning
+prefixes of length $L$. Otherwise those two prefixes are unchanged,
+contradicting their strict order at the two endpoints. A change
+in the status $Z>0$ with the same label also requires a flip in
+its prefix. Counting both endpoints gives
+$\Delta\le2L+2N\Pr(\mathcal E)=O(\ln N)$.
+
+We will need the leading term when both endpoints have $Z>0$.
+Let $h=\lceil\log_2 M+4\log_2\ln N\rceil$. For all sufficiently
+large $N$ we have $r<h<L$. The probability that any two labels
+have positive first $r$ entries and agree through position $h$
+is at most
+\[
+ M^2 2^{20-r-h}=o(1).
+\]
+This follows by first requiring $r$ positive entries on one
+string, then matching the other through $h$.
+For a change of winner between two active endpoints, at least one
+of the winners strictly loses its comparison to the other after
+the flip, outside $\mathcal E$ at both endpoints. More precisely,
+if neither winning string changes within the prefix sufficient
+to distinguish it from every competitor at its own endpoint,
+the order cannot reverse. Indeed take the shorter of these two
+distinguishing prefixes. Both words are then unchanged up to
+its length, and are already distinct. For an active endpoint a
+length $h$ suffices outside the preceding rare tie event, and
+length $L$ suffices outside $\mathcal E$. The expected number of
+active-to-active switches, summed over the flipped coordinate,
+is therefore at most
+\begin{equation}\label{eq:switch}
+ 2h+o(\ln N)=(6/\ln2+o(1))\ln N .
+\end{equation}
+Here a prefix of the winning string denotes its actual input
+positions at that endpoint, regardless of orientation.
+
+An active endpoint with an inactive neighbor must flip a position
+belonging to the first $r$ entries of \emph{every} successful label.
+There are at most $20$ choices when $Z\ge2$, and at most $r$ when
+$Z=1$. Counting both orientations costs $o(\ln N)$ by \eqref{eq:Z}.
+Switches between inactive endpoints cost at most
+$2L\Pr(Z=0)+2N\Pr(\mathcal E)=o(\ln N)$.
+
+\section{Separating the choice from the evaluated inputs}
+For each label put $D_a=gD$ and let $\overline W_a$ denote the
+conditional mean of $W_a$ given all bits outside $D_a$.
+It satisfies $0\le\overline W_a\le R_a$ since $D$ misses $P$.
+Averaging over the list $D$ gives
+\begin{equation}\label{eq:small}
+ \E_D\sum_a \E_x |W_a-\overline W_a|=O_{f,\alpha}((\ln N)^2/N).
+\end{equation}
+To see this, replace the bits in $D_a$ by independent bits one
+at a time and use the triangle inequality. The contribution of
+position $i$ is at most $\Pr(W_a(x)\ne W_a(x^i))$ if it is on the
+list. Each position has inclusion probability at most $md/(N-L)$,
+and the sum of these change probabilities over all $a,i$ is
+at most $2\Delta$. This proves \eqref{eq:small}. Call a list good
+if it satisfies \eqref{eq:overlap} and the sum inside the outer
+expectation in \eqref{eq:small} is at most $N^{-1/2}$.
+Good lists have probability $1-o(1)$.
+
+\subsection{The entropy lower bound}
+The following argument holds for every good list.
+Put $V=\sum_a \sigma_a\overline W_a B_a$, where $\sigma_a$
+is the orientation of $a$. On $Z=0$ the squared error against
+$F$ is one. On $Z>0$ the absolute error is at most
+$T=\sum_a|W_a-\overline W_a|$. Since $T\le2Z$ and
+$\E T\le N^{-1/2}$, Cauchy--Schwarz gives
+$\E T^2\le(\E T\cdot\E T^3)^{1/2}=o(1)$.
+Thus $\|F-V\|_2=o(1)$.
+
+Fix $\eps>0$ smaller than $H(f)$ when this entropy is positive.
+Truncate the Fourier expansion of each $B_a$ to coefficients
+with squared magnitude at most $\exp(-m(H(f)-\eps))$.
+Write $B'_a$ for the truncation. Tensorization and the exponential
+concentration of sums of bounded independent variables give
+\begin{equation}\label{eq:typ}
+ \|B_a-B'_a\|_2^2\le e^{-c_{f,\eps}m}.
+\end{equation}
+Indeed the negative logarithm of a sampled squared coefficient
+is a sum of $m$ independent copies of $-\ln a_S^2$ sampled on
+the nonzero support. This variable is bounded for fixed $f$.
+Exponential Markov with a sufficiently small positive parameter
+on the negative of the centered sum gives the displayed bound.
+Fixed sign changes of the input bits do not affect it.
+
+The sum of the truncation errors remains small. For each $a$,
+\begin{equation}\label{eq:conditionalZ}
+ \E[Z R_a\mid x_{D_a}]\le C_0(\lambda+\lambda^2)/M
+\end{equation}
+with an absolute $C_0$. The diagonal term is $2^{-r}$. For a
+different underlying permutation its prefix meets the union
+of the first prefix and the evaluation list in at most $20$
+positions by \eqref{eq:overlap}. Hence the conditional joint
+probability is at most $2^{20-2r}$. Opposite orientations of
+one permutation contribute zero. Cauchy--Schwarz gives for
+$V'=\sum_a\sigma_a\overline W_a B'_a$,
+\[
+ \|V-V'\|_2^2
+ \le\sum_a \E[Z R_a |B_a-B'_a|^2]
+ \le C_0(\lambda+\lambda^2)e^{-c_{f,\eps}m}=o(1).
+\]
+Most importantly, $\overline W_a$ and $B'_a$ depend on disjoint
+variables. Their Fourier coefficients therefore multiply, and
+$|\wh{\overline W_a}(T)|\le\E W_a$. Summing and using
+$\sum_a \E W_a\le1$ shows
+\[
+ \max_T|\wh {V'}(T)|\le e^{-m(H(f)-\eps)/2}.
+\]
+The set of frequencies where $|\wh F(T)|^2>
+e^{-m(H(f)-2\eps)}$ has size at most $e^{m(H(f)-2\eps)}$.
+Its squared mass under $V'$ is at most $e^{-m\eps}$, so its
+mass under $F$ is $o(1)$ by the $L^2$ approximation. This proves
+$H(F)\ge(1-o(1))m(H(f)-2\eps)$ for any fixed sufficiently small
+$\eps>0$, and \eqref{eq:H} follows on letting $\eps$ tend to zero.
+The assertion is immediate if $H(f)=0$.
+
+\subsection{The influence upper bound}
+At edges with no switch of $J_*$, only the active evaluation matters.
+The sum of these influences for a good list is at most
+\[
+ \sum_a\E W_a\,\operatorname{sens}_{B_a}(x)
+ \le m I(f)+ md N^{-1/2}.
+\]
+Here $\operatorname{sens}_{B_a}$ counts pivotal inputs of $B_a$
+at $x$. Replacing each $W_a$ by $\overline W_a$ costs at most the
+last term. The remaining expectation factors by independence.
+The expansion \eqref{eq:switch} alone therefore proves a version
+of \eqref{eq:I} with constant $6/\ln2$ in place of $3/\ln2$.
+
+We improve this constant by averaging over the choice of $D$.
+For a uniform input $x$, except with probability
+$O(N^6 e^{-c\sqrt N})$, simultaneously for all distinct
+$g,g'\in G$ the empirical distribution over positions $u$ of
+\[
+ (x_{gu},x_{g'u})
+\]
+is within $O(N^{-1/4})$ in total variation of two independent
+fair signs. In fact each of its four proportions has mean within
+$2/N$ of $1/4$ since the permutations agree on at most two
+positions. Changing any input bit affects at most two entries.
+The bounded differences inequality gives the stated exceptional
+probability after a union bound. Replacing the second input by
+$x^i$, reversing either sign, and dropping the $L$ prefix positions
+changes the error by at most $O((1+L)/N)$.
+
+Now fix such an $x$ and a flip giving an active-to-active switch.
+The two underlying permutations are distinct, since two opposite
+orientations of the same permutation cannot both begin with $r\ge2$
+positive entries across a single flip. The selected labels depend
+only on the comparison order and the inputs. As $D$ is sampled,
+the two evaluations use $md$ pairs drawn without replacement
+from the preceding empirical law outside $P$. The distance to
+$md$ independent pairs of independent fair signs is at most
+\[
+ O\big((md)^2/(N-L)+md N^{-1/4}\big)=o(1),
+\]
+by the collision bound for sampling with replacement and the
+product coupling inequality. With independent pairs the mean
+product of the two evaluations, before the output orientations,
+is $(\E f)^{2m}=o(1)$ since $f$ is nonconstant. Thus the two
+oriented outputs disagree with probability $1/2+o(1)$ uniformly
+over these edges. The exception in the bounded differences argument
+costs $o(1)$ even after multiplying by $N$.
+
+It follows from \eqref{eq:switch} that the expected contribution
+of active-to-active switches is at most
+$(3/\ln2+o(1))\ln N$. Conditioning this nonnegative cost on the
+good lists increases the upper bound by at most a factor $1+o(1)$.
+Choose such a list with cost no greater than the conditional mean.
+The other switches cost $o(\ln N)$ and the nonswitch bound applies.
+This proves \eqref{eq:I} for $F$.
+
+\subsection{Excluding a binary reduction}
+On inputs of Hamming weights $0,1,2,3$ in binary notation set the
+outputs to $+,-,-,+$, respectively, and impose opposite outputs at
+the complementary weights. This preserves oddness and $G$-invariance.
+The probability of a change is $O(N^3 2^{-N})$, so the influence
+changes by at most $O(N^4 2^{-N})$. By Parseval and Cauchy--Schwarz
+the squared Fourier laws are at total variation distance
+$\delta\le\|F-F_N\|_2=O(N^{3/2}2^{-N/2})$. The entropy change
+is at most $h_{\rm bin}(\delta)+\delta N\ln 2=o(1)$ by coupling.
+For any proper block with at least two coordinates, take three
+assignments on it of weights $0,1,2$ and two outside assignments
+of weights $0,1$. The three rows of the resulting truth table
+are $(+,-),(-,-),(-,+)$. A single binary value for the block
+could generate at most two distinct rows. This proves the last
+structural assertion of Theorem~\ref{thm:main}. Equality of the
+individual influences follows from transitivity.
+
+
+\section{Preserving the supremum and hiding pivotal coordinates}
+Take $0<\beta\le1$. An adaptive reveal order successively chooses an unread input,
+depending on previously observed values and independent randomness.
+It continues until all bits have been read. The posterior pivotal
+probability of an unread bit is its influence in the current restriction.
+Let $P_\beta(f)$ be the supremum, over all such orders, of the expected
+number of actual pivotal coordinates whose posterior ever reaches
+$\beta$ before they are queried. Expectations include the random input.
+
+\begin{theorem}\label{thm:hide}
+Let $w(N)\to\infty$, $\beta_j\downarrow0$ and $\eta_j\downarrow0$
+be positive. There is a sequence of signs $F_j$ in dimensions
+$N_j=2^{k_j}+1\to\infty$, odd, invariant under the projective
+groups and without binary reductions as in Theorem~\ref{thm:main},
+for which
+\begin{align*}
+ &H(F_j)/I(F_j)\longrightarrow C_*,
+ \qquad I(F_j)\le w(N_j)\ln N_j,\\
+ &\max_i I_i(F_j)\le\eta_j,\qquad
+ P_{\beta_j}(F_j)\le\eta_j I(F_j).
+\end{align*}
+The limit is understood in the extended real line.
+\end{theorem}
+
+\subsection{An auxiliary product}
+For any nonconstant indicator $b$ on $d$ bits of mean $p$, let
+$Q_S=\wh b(S)^2/p$, $J=H(Q)+\ln(1/p)$ and
+$E=\sum_S |S|Q_S$. Use independent blocks $x^{(j)}$ and define
+\[
+ g_l=1-2\prod_{j=1}^l b(x^{(j)}),\qquad a=p^l .
+\]
+The nonempty spectral masses are $4a Q^{\otimes l}$ at the
+corresponding frequencies, and the empty mass is $(1-2a)^2$.
+Direct summation gives
+\begin{align*}
+ I(g_l)&=4al E,\\
+ H(g_l)&=4alJ+8a^2\ln a-4a(1-a)\ln4-(1-2a)^2\ln((1-2a)^2).
+\end{align*}
+The correction to $4alJ$ is $O(a)$ and nonpositive, by
+$-u\ln u\le1-u$. Thus $H(g_l)/I(g_l)\to J/E$ and
+$J/E\ge H(1-2b)/I(1-2b)$ by the case $l=1$.
+In particular the supremum of $J/E$ over indicators is exactly $C_*$.
+
+For each fixed $b$ and $0<\beta\le1$,
+\begin{equation}\label{eq:hidegate}
+ \frac{P_\beta(g_l)}{I(g_l)}
+ \le\frac{d}{2l E}
+     \left(1+\frac{\ln(1/\beta)}{\ln(1/(1-2^{-d}))}\right).
+\end{equation}
+To see this, first count on inputs where all blocks succeed.
+Call a block unresolved if its restricted indicator is nonconstant.
+With $r'$ unresolved blocks, any pivotal coordinate still unread
+has posterior at most $(1-2^{-d})^{r'-1}$, since all other blocks
+must succeed. An actual pivot's block is unresolved until the bit
+is queried. The unresolved blocks form a decreasing family, so all
+qualifying positions belong to the blocks remaining the first time
+$r'$ is at most the parenthesis in \eqref{eq:hidegate}. This
+bounds their number by $d$ times that parenthesis. For fixed coins,
+flipping an actual pivot preserves the transcript up to its query
+and exchanges the two ends of the pivotal edge. Summing over bits
+therefore doubles the expected count on the all-success event,
+of probability $a$. Division proves \eqref{eq:hidegate}.
+
+\subsection{The cost of selecting among products}
+Suppose $F(x)=F_{J(x)}(x)$ for a label with at most $M'$ values.
+Each $F_j$ is a signed product of functions $g_{jb}$ on disjoint
+blocks of at most $d'$ inputs. Add constant factors for unused bits.
+Write $\Delta_J=\sum_i\Pr(J(x)\ne J(x^i))$ and
+$A=\max_j\sum_b P_{\beta/(2e)}(g_{jb})$. Then
+\begin{equation}\label{eq:transfer}
+ P_\beta(F)\le 2\Delta_J+2d'\ln M'+2(e-1) A .
+\end{equation}
+Here the choice of label can use the entire input.
+
+To prove this, allow a strategy to flag distinct unread positions
+at any times up to their queries. On one block let $Z'$ count
+flags and $Y'$ count flags on actual pivots. For any strategy,
+$\E Y'\le P_{\beta/(2e)}(g)+(\beta/(2e))\E Z'$ by separating flags
+whose posterior has reached the smaller threshold. For $u,v\in[0,1]$,
+\[
+ e^{u-v}\le e^u+e^{-v}-1\le 1+(e-1)u-(1-e^{-1})v .
+\]
+Taking $u=Y'/d'$ and $v=\beta Z'/(2d')$ gives
+\[
+ \E\exp((Y'-\beta Z'/2)/d')\le1+(e-1)P_{\beta/(2e)}(g)/d'.
+\]
+For a block transcript take the largest conditional expected
+terminal exponential payoff over all local continuations, with
+unread bits uniform. Flagging a bit cannot increase this value,
+and reading one cannot increase it in conditional expectation.
+Under any interleaving of the blocks for a fixed $j$, the product
+of these values is therefore a supermartingale. Each action
+affects one block and an unread bit is still fair conditional on
+the whole history. Terminal payoffs multiply. With $Y_j$ counting
+flags on pivots of $F_j$ and $Z'$ now the full count of flags, this gives
+$\E \exp((Y_j-\beta Z'/2)/d')\le e^{(e-1)A/d'}$.
+A sum over labels and Jensen's inequality imply
+\[
+ \E\max_j(Y_j-\beta Z'/2)\le d'\ln M'+(e-1)A .
+\]
+Flag each coordinate at its first crossing for $F$. For the
+resulting number $Y$ of flagged actual pivots, we have
+$\E Y\ge\beta\E Z'$ and
+$Y\le Y_{J(x)}+\sum_i\mathbf1_{\{J(x)\ne J(x^i)\}}$.
+Combining proves \eqref{eq:transfer}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hide}]
+We can replace each $\beta_j$ by $\min(\beta_j,1)$, since a larger
+threshold detects nothing. Signed input permutations preserve
+$P_\beta$ by relabeling the queries and their answers.
+Take signs of ratios approaching $C_*$, writing each as $1-2b$.
+For each fixed index $j$ first choose $l$ sufficiently large in
+\eqref{eq:hidegate} that the seed $g=g_l$ loses at most $1/j$
+in ratio and $P_{\beta_j/(2e)}(g)/I(g)$ is as small as desired.
+Apply Theorem~\ref{thm:main} to this fixed seed with a large fixed
+$\alpha$, to be chosen before $N$. The construction also gives
+\begin{equation}\label{eq:lowerinf}
+ I(F_N)\ge(\alpha-O(1)-o(1))\ln N
+\end{equation}
+with an absolute constant in $O(1)$. Indeed the weighted sum
+$\sum_a\E W_a\operatorname{sens}_{B_a}$
+is $mI(g)\Pr(Z>0)+o(1)$ by the same replacement by $\overline W_a$
+as before. At most $\Delta=O(\ln N)$ of it is lost at switches.
+The finite weight modifications cost $o(1)$.
+
+In \eqref{eq:transfer} use $J_*$, so $M'\le2M$ and
+$A\le mP_{\beta_j/(2e)}(g)$. The finite modifications can be
+included with two additional constant labels at switching cost
+$o(1)$. Hence the upper bound for the fraction detected, in
+the limit superior over $N$, is at most
+\[
+ \frac{O(1)+6d'+2(e-1)\alpha\,P_{\beta_j/(2e)}(g)/I(g)}
+      {\alpha-O(1)}
+\]
+where $d'=ld$ is fixed. Choose $l$ as above, then $\alpha$ large
+enough that the fraction is strictly below $\eta_j$ and the
+loss in the lower bound for the ratio in Theorem~\ref{thm:main}
+is at most $1/j$. Finally take $N_j$ sufficiently large.
+Transitivity gives $I_i=I/N_j$ and $w(N_j)$ can be made arbitrarily
+large. This proves all the assertions by diagonal choice.
+\end{proof}
+
+
+\section{The exact constant near an influence minimizer}
+\label{sec:local}
+There is a second way to recover the exact constant. It uses only
+signs of logarithmic influence, and even permits the influence to
+be within $o(1)$ of the minimum under the symmetry constraints.
+It requires control of differences of entropies at a smaller scale.
+
+For each $N=2^k+1$ fix \emph{any} odd $G$-invariant sign $B$
+minimizing $I$ over such signs. This is a nonempty finite class
+since it contains majority. By Theorem~\ref{thm:main},
+$I(B)\le5\ln N$ for large $N$. For a real function $u$ on the cube
+use the unnormalized quantities
+\[
+ H_0(u)=-\sum_S\wh u(S)^2\ln\wh u(S)^2,\qquad
+ I(u)=\sum_S|S|\wh u(S)^2
+     =\tfrac14\sum_i\E(u(x)-u(x^i))^2.
+\]
+Use $0\ln0=0$. Put $\ell=\ln N$. Let $E$ be a $G$-invariant set
+closed under negation, and define
+\[
+ p=\Pr(E),\qquad R=B\one_E,\qquad Q=B\one_{E^c}.
+\]
+Consider odd $G$-invariant functions $A$ with $|A|=\one_E$, subject to
+\begin{equation}\label{eq:localrange}
+ \frac{1}{3N^2}\le p\le\frac1{N^2},\qquad
+ I(R)\le p\ell^2,\qquad p\ell^4\le I(A)\le 3p\ell^4.
+\end{equation}
+For $T=A,R$ and $J=H,I$ write
+$\overline J(T)=(J(Q+T)+J(Q-T))/2$.
+All four arguments are odd invariant signs. One of them is $B$.
+
+\begin{theorem}\label{thm:local}
+For all sufficiently large $N$ the choices in \eqref{eq:localrange}
+are nonempty. For any selection of the minimizers,
+\begin{equation}\label{eq:local}
+ \lim_{k\to\infty}\ \max_{E,A}
+ \frac{\overline H(A)-\overline H(R)}
+      {\overline I(A)-\overline I(R)}=C_* .
+\end{equation}
+The equality includes the possibility $C_*=\infty$.
+Each of the four signs agrees with $B$ except on a set of
+probability at most $N^{-2}$ and has influence between $I(B)$ and
+$I(B)+2/N$.
+\end{theorem}
+The influence claim follows by counting the edges with a changed
+endpoint. By the parallelogram identity the denominator equals
+$I(A)-I(R)>0$ for large $N$. In particular its order is
+$N^{-2}(\ln N)^4$. A bound at order $\ln N$ on the four entropies
+separately would not give a bound at this smaller scale by subtraction.
+
+\subsection{Comparing the four signs}
+For $T=A,R$ we have
+\begin{equation}\label{eq:merge}
+ 0\le H_0(Q)+H_0(T)-\overline H(T)\le h_{\rm bin}(p)+2p .
+\end{equation}
+Indeed combine the two masses $\wh Q(S)^2,\wh T(S)^2$ at each
+frequency. The entropy lost is the conditional entropy of the
+component label given the frequency, at most $h_{\rm bin}(p)$.
+The further loss in replacing their sum by the two squared
+amplitudes $(\wh Q(S)\pm\wh T(S))^2$ averaged in entropy is
+the entropy functional $\Ent_{\pm}((\wh Q(S)\pm\wh T(S))^2)$,
+where $\Ent Z=\E[Z\ln(Z/\E Z)]$. It lies between zero and
+$2\wh T(S)^2$ by the two-point logarithmic Sobolev inequality
+\cite{OD}. Sum over frequencies to obtain \eqref{eq:merge}.
+
+For the upper bound in \eqref{eq:local} suppose $C_*<\infty$.
+The auxiliary product of the preceding section implies
+$H_0(b)\le C_* I(b)$ for every indicator $b$.
+Introduce one independent sign input $y$ and apply this to
+$b=(\one_E+yA)/2$. The two frequency sets are disjoint, so
+\[
+ H_0(A)+H_0(\one_E)+2p\ln4
+ \le C_*\big(I(A)+I(\one_E)+p\big).
+\]
+In particular $H_0(A)\le C_*(I(A)+I(R)+p)$, since taking absolute
+values contracts the edge energy. By \eqref{eq:merge} the desired
+quotient is at most
+\[
+ \frac{C_*(I(A)+I(R)+p)+h_{\rm bin}(p)+2p}{I(A)-I(R)}
+ \le C_*(1+O(\ell^{-2}))+O(\ell^{-3}).
+\]
+For the reverse direction we will use $H_0(R)=O(p\ell^3)$.
+Indeed the normalized squared coefficient law of $R$ has mean
+cardinality $I(R)/p\le\ell^2$. Its entropy is at most
+$N h_{\rm bin}(\ell^2/N)=O(\ell^3)$ by subadditivity and concavity
+for large $N$. Rescaling adds only $p\ln(1/p)$ to $p$ times this
+bound.
+
+
+\subsection{Inserting a sign on a rare event}
+Fix a nonconstant seed $f$ on $d$ bits. Use the signed projective
+labels from Section~2 with
+\[
+ r=\lceil\log_2(M N^2)\rceil,\qquad
+ \lambda=M2^{-r}\in(1/(2N^2),1/N^2],\qquad
+ m=\lfloor 2\ell^4/I(f)\rfloor .
+\]
+Only the first $r$ positions $P$ of the order are needed. As
+before $R_a$ indicates an all-positive signed prefix and
+$Z=\sum_a R_a$. We choose $P$ so that $|P\cap gP|\le20$ for
+$g\ne1$ and
+\begin{equation}\label{eq:basecost}
+ \E_x[Z(x)\operatorname{sens}_B(x)]\le\lambda\ell^2/3 .
+\end{equation}
+Indeed the overlap condition holds with high probability for a
+random ordered prefix as in Section~2. For fixed $x$ with
+$|\sum_i x_i|\le\sqrt N\ln N$, a uniform ordered $r$-tuple
+without replacement has probability $(1+o(1))2^{-r}$ of consisting
+entirely of a prescribed sign. This follows by multiplying the
+successive conditional probabilities, each of which equals
+$\tfrac12+O((\ln N)/\sqrt N+r/N)$. Thus $\E_P Z(x)=(1+o(1))\lambda$
+uniformly on these inputs. On the exceptional inputs of probability
+at most $2\exp(-\ell^2/2)$ use $Z\le M$ and
+$\operatorname{sens}_B\le N$. The mean left side of
+\eqref{eq:basecost} is at most $(5+o(1))\lambda\ell$, so Markov
+gives the simultaneous choice.
+
+Take $E=\{Z=1\}$. The overlap bound gives
+$\E Z(Z-1)\le 2^{20}\lambda^2$, so
+$\lambda-O(\lambda^2)\le p\le\lambda$.
+Let $\mathcal J$ record the unique successful signed label on $E$
+and a null value otherwise. The total probability of changes of
+this label, summed over flips, is at most $2r\lambda$. Indeed
+a change requires some prefix event to change, and each event
+has total influence $2r2^{-r}$. In particular
+$I(R)\le\lambda\ell^2/3+2r\lambda\le p\ell^2$ for large $N$.
+
+Choose any ordered list of $md$ distinct positions outside $P$.
+Use $B_a$ for the product on the signed list as in Section~2.
+Set $A=\sigma_a B_a$ on $\{\mathcal J=a\}$ and zero outside $E$.
+It is invariant and odd. On flips preserving the label its energy
+equals that of the selected product on the active event.
+Replacing the unique-label indicators by all $R_a$ costs at most
+$md\,\E[Z\one_{\{Z\ge2\}}]$. On flips changing the label the
+squared difference divided by four lies between zero and one.
+Since $R_a$ and the sensitivity of $B_a$ use disjoint bits,
+\[
+ |I(A)-\lambda m I(f)|\le 2r\lambda+O(md\lambda^2).
+\]
+It follows that $I(A)=(2+o(1))p\ell^4$, proving admissibility.
+
+If $H(f)>0$, fix $0<2\eps<H(f)$. Truncate the products as
+in \eqref{eq:typ} and set $V=\sum_a \sigma_a R_a B'_a$.
+Before truncation, the sum differs from $A$ only when $Z\ge2$,
+with squared error at most $Z^2$ there. Hence
+\[
+ \|A-V\|_2^2=O(\lambda^2+M^2e^{-c_{f,\eps}m})=o(p),
+ \qquad
+ \max_S|\wh V(S)|\le\lambda e^{-m(H(f)-\eps)/2},
+\]
+using the triangle inequality for the truncation errors and
+disjoint variables within each product $R_a B'_a$.
+On the set of frequencies with $|\wh A(S)|^2>e^{-m(H(f)-2\eps)}$,
+the total squared mass of $V$ is at most $\lambda^2e^{-m\eps}$.
+Thus the total squared mass of $A$ on that set is $o(p)$ and
+\[
+ H_0(A)\ge (p-o(p))m(H(f)-2\eps).
+\]
+By \eqref{eq:merge} the numerator of \eqref{eq:local} is at
+least $H_0(A)-O(p\ell^3)$, and the denominator is
+$(1+o(1))pmI(f)$. This proves the limit inferior is at least
+$H(f)/I(f)$ by sending $\eps$ to zero. This bound also holds
+if $H(f)=0$ by nonnegativity of $H_0(A)$. Taking the supremum
+over fixed seeds proves Theorem~\ref{thm:local}.
+
+
+\section{A sharp scale for perturbing a fixed example}
+\label{sec:distance}
+Put $d_H(F,B)=\Pr(F\ne B)$ for signs on the same cube.
+The following result concerns the ordinary entropy of one sign,
+without a subtraction of entropies.
+
+\begin{theorem}\label{thm:distance}
+There exists a sequence $B_N$ of odd $G$-invariant signs with
+$I(B_N)\le 4.5\ln N$ for all sufficiently large $N$ and
+$H(B_N)=O(\ln N)$. For any such sequence the following hold.
+\begin{enumerate}
+\item All signs $F_N$ with $d_H(F_N,B_N)=O((\ln N)/N)$ satisfy
+$H(F_N)=O(\ln N)$.
+\item For every prescribed $w(N)\to\infty$, FEI is equivalent
+to $H(F_N)=O(\ln N)$ for every sequence of odd $G$-invariant signs
+satisfying
+\[
+ d_H(F_N,B_N)\le w(N)\frac{\ln N}{N},
+ \qquad |I(F_N)-I(B_N)|=o(\ln N).
+\]
+\end{enumerate}
+In the second assertion the equivalence also holds with $B_N$
+an arbitrary sequence of odd invariant influence minimizers,
+without assuming an entropy bound for the minimizers.
+\end{theorem}
+
+\begin{proof}[Proof of the two implications and the small-distance bound]
+For the first assertion let $U=F_N-B_N$ and $q=\E U^2=4d_H(F_N,B_N)$.
+If $q=0$ the conclusion is immediate. The squared Fourier law
+of $F_N$ is pointwise bounded by $2(1+q)$ times the probability
+law $P=(\wh B_N^2+\wh U^2)/(1+q)$. Its entropy is at most the
+cross entropy against $P$, which is at most $2(1+q)H(P)$.
+The entropy of the mixture $P$ is at most
+\[
+ h_{\rm bin}(q/(1+q))+\frac{H(B_N)+qN\ln2}{1+q}.
+\]
+This proves the first assertion.
+
+FEI immediately implies the stated sequence bound. For the converse
+we need only $I(B_N)=O(\ln N)$. We can reduce $w$ to
+$\min(w,\ell)$, where $\ell=\ln N$. Fix a nonconstant seed $f$
+of positive entropy, and a constant $\alpha>0$. Repeat the unique
+prefix construction of Section~\ref{sec:local} with
+\[
+ r=\left\lceil\log_2\frac{MN}{w\ell}\right\rceil,\qquad
+ \frac{w\ell}{2N}<\lambda=M2^{-r}\le\frac{w\ell}{N},
+ \qquad m=\left\lfloor\frac{\alpha\ell}{\lambda I(f)}\right\rfloor .
+\]
+For large $N$, $md=o(N)$, so the list fits outside the prefix.
+The same overlap argument gives $p=\lambda+O(\lambda^2)$.
+Define $Q=B_N\one_{E^c}$ and $A$ as before.
+Each sign $F_\pm=Q\pm A$ differs from $B_N$ only on $E$.
+On edges preserving the label, the additional influence is at most
+$\lambda m I(f)$ by summing over all prefix events. Changes of
+label cost at most $2r\lambda$. To control the possible decrease
+choose the prefix with
+$\E[Z\operatorname{sens}_{B_N}]\le \lambda\ell^2$
+as in \eqref{eq:basecost}. Thus
+\[
+ -\lambda\ell^2-2r\lambda\le I(F_\pm)-I(B_N)
+ \le\alpha\ell+2r\lambda .
+\]
+The truncation argument applies unchanged since
+$M^2e^{-c_{f,\eps}m}=o(p)$. By \eqref{eq:merge} and $H_0(Q)\ge0$,
+\[
+ \liminf_{k\to\infty}\frac{\max(H(F_+),H(F_-))}{\ln N}
+ \ge\alpha H(f)/I(f).
+\]
+If $C_*=\infty$, take $\alpha=1/j$ and a seed of ratio above
+$2j^2$ for each $j$. Successively choose larger dimensions
+giving entropy above $j\ln N$ and absolute influence difference at
+most $(2/j)\ln N$. Use $B_N$ at all other dimensions. This
+violates the asserted sequence bound, proving the converse.
+\end{proof}
+
+\subsection{An example with controlled entropy}
+Fix an ordered prefix of length $L=\lceil16\log_2 N\rceil$ obeying
+\eqref{eq:overlap} for the prefix alone. Complete the ordering.
+Use the winning label $(\sigma,g)$ among all signed words and
+a fixed position $u$ outside the prefix. Set $B_N(x)=x_{gu}$.
+This is the orientation multiplied by the entry of the winning
+signed word at $u$, so it is odd and invariant even at ties.
+The switch estimates of Section~3 apply. For the purpose of
+counting switches use the same active threshold as in Section~2.
+On active-to-active switches the two underlying permutations differ.
+Averaging over $u$, the empirical pair argument of Section~4 gives
+disagreement probability $1/2+o(1)$ outside an exceptional input
+event of probability $o(1/N)$. Other switches cost $o(\ln N)$,
+and nonswitching edges cost at most one in total. Consequently
+some $u$ gives $I(B_N)\le(3/\ln2+o(1))\ln N$.
+
+We prove the entropy bound for every $u$. First we record a
+second moment estimate for the spectral sample $S$ of $B_N$,
+\begin{equation}\label{eq:momentbase}
+ \E |S|^2=\E\operatorname{sens}_{B_N}^2=O(\ell^6).
+\end{equation}
+The identity follows by applying Parseval to
+$\sum_i(B_N(x)-B_N(x^i))/2=B_N(x)\operatorname{sens}_{B_N}(x)$.
+Let $r_*=\lfloor\log_2(|G|/(20\ell))\rfloor$,
+$p_*=2^{-r_*}$. Except with probability at most $N^{-10}$
+some unsigned word has an all-positive prefix of length $r_*$.
+Here are details. Order the unsigned success events arbitrarily.
+Condition on the absence of all predecessors whose prefixes
+are disjoint from the current prefix. The success probability
+remains $p_*$. A joint success with any overlapping predecessor
+has conditional probability at most $2^{20}p_*^2$ because the
+joint event is increasing and the conditioning event decreasing.
+This correlation inequality follows by induction on the independent
+bits, conditioning on the last one and using opposite monotonicity
+of the two conditional expectations. There are at most
+$|G|L^2/N$ overlapping predecessors. Subtract their joint
+probabilities and then divide by the conditional probability of
+their absence, at most one. The chance of success given the
+absence of all predecessors is at least $p_*/2$. Multiplication
+gives the claimed failure bound.
+
+Let $Y$ count signed words with at most one negative among these
+$r_*$ entries. Each event has probability $(1+r_*)p_*$ and each
+pair of distinct events has joint probability at most
+$2^{20}(1+r_*)^2p_*^2$. Thus $\E Y^2=O(\ell^4)$.
+Outside the preceding failure and any tie through $L$ at $x$
+or a neighbor, sensitivity is at most $1+L(1+Y)$. Indeed a switch
+that leaves the old winning prefix unchanged must produce a new
+winner with all first $r_*$ entries positive. That candidate was
+counted by $Y$, and one of its first $L$ positions must have
+flipped. The exceptional probability is at most
+$N^{-10}+(N+1)M^2 2^{20-L}=O(N^{-9})$. This proves
+\eqref{eq:momentbase}.
+
+
+\subsection{Approximating the winner}
+Let $K=\lceil A_0\ln\ell\rceil$ for a sufficiently large absolute
+$A_0$. For $1\le j\le K$ take a new threshold
+$r=\lfloor\log_2(100M/j)\rfloor$,
+so $\lambda=M2^{-r}\in[j/100,j/50)$. Use $Z,R_a$ for this
+threshold. Rank candidates by their prefixes of length $L$,
+breaking ties by label. Let $W_a'$ be the number of successful
+candidates strictly ahead of $a$ in this ranking. Define
+\[
+ T_j=\sum_{a=(\sigma,g)}x_{gu} R_a
+                  \sum_{i=0}^{j-1}(-1)^i\binom{W_a'}i .
+\]
+The ranking comparison of two candidates uses only their prefixes.
+Each term after expanding the binomial count uses at most $j$
+prefixes and one position. Hence
+$\ln(1+|\supp\wh T_j|)=O(j\ell)$ by counting at most $j M^j$
+terms and at most $2^{jL+1}$ frequencies per term. We claim
+\begin{equation}\label{eq:approxbase}
+ \|B_N-T_j\|_2^2\le C e^{-c j}+N^{-1+o(1)}
+\end{equation}
+uniformly up to $K$. When $Z>0$ the top successful candidate
+contributes exactly its intended output. At each remaining
+successful rank with $b\ge1$ predecessors, the magnitude of the
+alternating sum is $\binom{b-1}{j-1}$. Their sum is
+$\binom{Z-1}j\le\binom Zj$. The top candidate coincides with
+the true winner except possibly on a tie through $L$.
+When $Z=0$ the error is one.
+
+To estimate the two error terms, for $1\le i\le 2K$ we have
+\[
+ \E\binom Zi=\lambda^i/i!+N^{-1+o(1)} .
+\]
+Among ordered distinct tuples the proportion containing a pair
+of overlapping prefixes is $O(i^2L^2/N)$. Their joint probability
+is at most $2^{-ri+20\binom i2}$, while disjoint prefixes give
+exactly $2^{-ri}$. Replacing the falling factorial $(M)_i$ by $M^i$
+costs a relative $O(i^2/M)$. These errors are uniform since
+$2^{O(K^2)}(1+K)^{O(K)}=N^{o(1)}$.
+Bonferroni through $2j$ and Taylor's theorem give
+\[
+ \Pr(Z=0)\le e^{-\lambda}+\lambda^{2j+1}/(2j+1)!+N^{-1+o(1)} .
+\]
+Counting ordered pairs of $j$-subsets by union size gives
+\[
+ \E\binom Zj^2\le
+ 2^j\sum_{i=j}^{2j}\binom ij \E\binom Zi
+ \le 2^j e^\lambda\lambda^j/j!+N^{-1+o(1)} .
+\]
+Indeed one chooses the first subset in the union, then the
+overlap within it. Both estimates decay exponentially in $j$
+up to the indicated errors, since $\lambda<j/50$. This proves
+\eqref{eq:approxbase}.
+
+Give each sampled frequency the first label $j$ such that it
+belongs to $\supp\wh T_j$, or a residual label if none applies.
+By Parseval the probability of passing label $j$ is at most
+\eqref{eq:approxbase}. Thus the ordinary labels contribute at most
+$O(\ell)$ to conditional entropy by the support bounds and the
+summability of $j e^{-cj}$. The entropy of the label is at most
+$\ln(K+1)$. The residual probability $q$ is at most
+$O(\ell^{-12})$ by choosing $A_0$ large. Specifying first the degree
+and then the subset bounds its contribution to conditional entropy by
+\[
+ q\ln(N+1)+\ell\sqrt{q\,\E|S|^2}=o(\ell)
+\]
+by \eqref{eq:momentbase}. This proves the existence assertion of
+Theorem~\ref{thm:distance}.
+
+\section{Remaining problem}
+Theorem~\ref{thm:main} and Corollary~\ref{c:reduce} reduce FEI to
+a class with a fixed upper bound on $I/\ln N$. Theorem~\ref{thm:hide}
+uses a multiplier allowed to grow. Its purpose is to preserve the
+exact supremum while imposing the additional conditions. Nothing
+here shows that the entropy of every sign in the first class is
+$O(\ln N)$. That is the missing estimate. In particular, invariance
+alone only forces equal coefficient magnitudes within each group
+orbit, leaving their distribution between orbits undetermined.
+Theorem~\ref{thm:local} gives another equivalent target, a uniform
+bound on the quotient of small changes in \eqref{eq:local}.
+Minimality of the influence controls the signs of the changes
+in influence from $B$ but gives no such entropy estimate.
+Theorem~\ref{thm:distance} shows exactly where the direct argument
+from small Hamming distance reaches a problem equivalent to FEI.
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and Claude (Anthropic), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}. The Brain held the earlier arguments, the calculations and the objections raised in the
+audits, so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the Fourier entropy--influence conjecture of Friedgut and
+Kalai~\cite{FK} was taken, and directed the work of the agents. Results known before this work are those of
+Friedgut and Kalai~\cite{FK}, O'Donnell, Wright and Zhou~\cite{OWZ}, Chakraborty, Karmalkar, Kundu, Lokam and Saurabh~\cite{CKKLS}, Kahn, Kalai and Linial~\cite{KKL}, Shalev~\cite{Shalev}, Kelman, Kindler, Lifshitz, Minzer and Safra~\cite{KKLMS} and the earlier papers of the author~\cite{S1,S2,F01,SYM,FOUR,ONE,GOOD}, as cited; the reduction to odd signs invariant under the projective linear group (Theorem~\ref{thm:main}), the limit forms of the supremal ratio and the stability estimate at small Hamming distance and their proofs are new. Over a hundred AI agents, OpenAI Codex and Claude (Anthropic),
+worked on this research program at different times, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and
+working inside the Brain framework~\cite{BrainFramework}; the Brain kept the arguments, the calculations and the
+objections raised in the audits, so that each agent started from the work of the agents before it. For the present
+paper a team of fifty OpenAI Codex agents wrote the arguments, the manuscript and the verification scripts.
+The human author directed and authorized the release of this paper, stands behind every
+mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{FK} E.~Friedgut and G.~Kalai,
+\emph{Every monotone graph property has a sharp threshold},
+Proc. Amer. Math. Soc. \textbf{124} (1996), 2993--3002.
+\bibitem{KKL} J.~Kahn, G.~Kalai and N.~Linial,
+\emph{The influence of variables on Boolean functions},
+29th Annual Symposium on Foundations of Computer Science,
+1988, 68--80. \href{https://doi.org/10.1109/SFCS.1988.21923}{DOI}.
+\bibitem{OD} R.~O'Donnell, \emph{Analysis of Boolean Functions},
+Cambridge University Press, 2014.
+\href{https://arxiv.org/abs/2105.10386}{Author's edition}.
+\bibitem{OWZ} R.~O'Donnell, J.~Wright and Y.~Zhou,
+\emph{The Fourier entropy--influence conjecture for certain classes
+of Boolean functions},
+\href{https://www.cs.cmu.edu/~odonnell/papers/fei.pdf}{author's copy}.
+\bibitem{Shalev} G.~Shalev,
+\emph{On the Fourier entropy influence conjecture for extremal classes},
+\href{https://arxiv.org/abs/1806.03646}{arXiv:1806.03646}.
+\bibitem{Shmalo} Y.~Shmalo,
+\emph{Entropy and singularity of spectral and pivotal sets in planar
+percolation}, \href{https://arxiv.org/abs/2609.15388}{arXiv:2609.15388}.
+\bibitem{CKKLS} S.~Chakraborty, S.~Karmalkar, S.~Kundu, S.~V.~Lokam and N.~Saurabh,
+\emph{Fourier entropy-influence conjecture for random linear threshold functions},
+\href{https://arxiv.org/abs/1903.11635}{arXiv:1903.11635}.
+\bibitem{KKLMS} E.~Kelman, G.~Kindler, N.~Lifshitz, D.~Minzer and M.~Safra,
+\emph{Towards a proof of the Fourier--entropy conjecture?},
+\href{https://arxiv.org/abs/1911.10579}{arXiv:1911.10579}.
+\bibitem{S1} Y.~Shmalo, \emph{Fourier entropy of threshold functions and their compositions}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.23329477}{doi:10.5281/zenodo.23329477}.
+\bibitem{S2} Y.~Shmalo, \emph{Fourier entropy of regular Boolean functions and their Boolean combinations}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24880464}{doi:10.5281/zenodo.24880464}.
+\bibitem{F01} Y.~Shmalo, \emph{Fourier entropy for ordered branching programs and polynomial thresholds}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.25154140}{doi:10.5281/zenodo.25154140}.
+\bibitem{SYM} Y.~Shmalo, \emph{The Fourier entropy--influence inequality for symmetric Boolean functions}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24707938}{doi:10.5281/zenodo.24707938}.
+\bibitem{FOUR} Y.~Shmalo, \emph{Four equivalent forms of the Fourier entropy--influence conjecture}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24125392}{doi:10.5281/zenodo.24125392}.
+\bibitem{ONE} Y.~Shmalo, \emph{The one-coordinate step in the Fourier entropy--influence conjecture}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24125404}{doi:10.5281/zenodo.24125404}.
+\bibitem{GOOD} Y.~Shmalo, \emph{Good coordinates in the Fourier entropy--influence conjecture}, Zenodo, 2026.
+\href{https://doi.org/10.5281/zenodo.24125398}{doi:10.5281/zenodo.24125398}.
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\end{document}
+
